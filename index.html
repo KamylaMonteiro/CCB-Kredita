@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Gestão de Crédito - CCB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors */
+            --primary: #0F4C81;
+            --secondary: #00A3FF;
+            --background: #F4F7FA;
+            --surface: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --success: #10B981;
+            --error: #EF4444;
+            --border: #E2E8F0;
+
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            /* 8px */
+            --spacing-sm: 1rem;
+            /* 16px */
+            --spacing-md: 1.5rem;
+            /* 24px */
+            --spacing-lg: 2rem;
+            /* 32px */
+
+            /* Radius */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--surface);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-value.highlight {
+            color: var(--primary);
+        }
+
+        /* Simulation Section */
+        .simulation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (max-width: 768px) {
+            .simulation-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.625rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0c3b65;
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-item {
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.25rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .result-sub-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Table */
+        .table-container {
+            margin-top: var(--spacing-lg);
+            background-color: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem var(--spacing-md);
+            font-size: 0.875rem;
+        }
+
+        th {
+            background-color: #F8FAFC;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:not(:last-child) td {
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .empty-state {
+            padding: var(--spacing-lg);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">CCB</div>
+            <span class="brand-name">Kredita</span>
+        </div>
+        <div style="font-size: 0.875rem; color: var(--text-secondary);">
+            Simulação de Crédito Bancário
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <!-- Summary Cards -->
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Total Financiado</div>
+                </div>
+                <div class="card-value highlight" id="totalFinanced">R$ 0,00</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Receita Projetada de Juros</div>
+                </div>
+                <div class="card-value" id="totalInterest">R$ 0,00</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Total de Operações</div>
+                </div>
+                <div class="card-value" id="totalOperations">0</div>
+            </div>
+        </div>
+
+        <!-- Simulation Section -->
+        <div class="simulation-container">
+
+            <!-- Input Form -->
+            <div class="card">
+                <h2 class="section-title" style="margin-bottom: var(--spacing-md);">Nova Simulação</h2>
+                <form id="simulationForm">
+                    <div class="form-group">
+                        <label class="form-label">Razão Social (PJ)</label>
+                        <input type="text" class="form-input" id="companyName" placeholder="Ex: Financeira Tech Ltda"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">CNPJ</label>
+                        <input type="text" class="form-input" id="cnpj" placeholder="00.000.000/0000-00" required>
+                        <div class="error-msg" id="cnpjError">CNPJ inválido</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Valor da Operação (R$)</label>
+                        <input type="text" class="form-input" id="amount" placeholder="0,00" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm);">
+                        <div class="form-group">
+                            <label class="form-label">Juros Mensal (%)</label>
+                            <input type="number" class="form-input" id="rate" placeholder="1.5" min="0.1" step="0.1"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Prazo (Meses)</label>
+                            <input type="number" class="form-input" id="term" placeholder="12" min="1" step="1"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-sm);">Simular &
+                        Salvar Operação</button>
+                </form>
+            </div>
+
+            <!-- Results View -->
+            <div class="results-panel">
+                <div class="result-item">
+                    <div class="result-label">Montante Final (M)</div>
+                    <div class="result-value" id="resFinalAmount">R$ 0,00</div>
+                </div>
+
+                <div style="border-top: 1px solid rgba(255,255,255,0.2); margin: var(--spacing-md) 0;"></div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm);">
+                    <div class="result-item">
+                        <div class="result-label">Total Juros</div>
+                        <div class="result-sub-value" id="resTotalInterest">R$ 0,00</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Parcela Estimada</div>
+                        <div class="result-sub-value" id="resInstallment">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: var(--spacing-lg); font-size: 0.75rem; opacity: 0.8;">
+                    * Cálculo baseado em Juros Compostos (M = C * (1 + i)^t)
+                </div>
+            </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="table-container">
+            <div class="section-header">
+                <h3 class="section-title">Histórico de Operações</h3>
+            </div>
+
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Empresa</th>
+                        <th>Valor (C)</th>
+                        <th>Taxa (%)</th>
+                        <th>Prazo</th>
+                        <th>Montante Final (M)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows will be injected here -->
+                </tbody>
+            </table>
+            <div id="emptyState" class="empty-state">Nenhuma operação registrada ainda.</div>
+        </div>
+
+    </div>
+
+    <script>
+        // State Management
+        let operations = [];
+
+        // DOM Elements
+        const form = document.getElementById('simulationForm');
+        const tableBody = document.getElementById('tableBody');
+        const emptyState = document.getElementById('emptyState');
+
+        // Results Display
+        const elFinalAmount = document.getElementById('resFinalAmount');
+        const elTotalInterest = document.getElementById('resTotalInterest');
+        const elInstallment = document.getElementById('resInstallment');
+
+        // Dashboard Elements
+        const elTotalFinanced = document.getElementById('totalFinanced');
+        const elTotalInt = document.getElementById('totalInterest');
+        const elTotalOps = document.getElementById('totalOperations');
+
+        // Formatters
+        const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+        const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2 });
+        const dateFmt = new Intl.DateTimeFormat('pt-BR');
+
+        // Initial Render
+        renderDashboard();
+        renderTable();
+
+        // Máscara para Valor em Reais (aceita ponto como milhar e vírgula como decimal)
+        const amountInput = document.getElementById('amount');
+        amountInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/[^\d,.]/g, '');
+
+            // Trata múltiplas vírgulas (mantém a última como decimal)
+            const commaParts = value.split(',');
+            if (commaParts.length > 2) {
+                value = commaParts[0] + ',' + commaParts.slice(1).join('');
+            }
+
+            // Converte para número para formatação
+            let numericValue = value.replace(/\./g, '').replace(',', '.');
+            if (!numericValue) {
+                e.target.value = '';
+                return;
+            }
+
+            let number = parseFloat(numericValue);
+            if (isNaN(number)) {
+                e.target.value = '';
+                return;
+            }
+
+            // Limita a 2 casas decimais
+            number = Math.floor(number * 100) / 100;
+
+            // Formata de volta para exibição brasileira
+            let formatted = number.toLocaleString('pt-BR', {
+                minimumFractionDigits: number % 1 === 0 ? 0 : 2,
+                maximumFractionDigits: 2
+            });
+
+            e.target.value = formatted;
+        });
+
+        // Form Submit Handler
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get Values
+            const company = document.getElementById('companyName').value.trim();
+            const cnpj = document.getElementById('cnpj').value.trim();
+            const rawAmount = document.getElementById('amount').value.trim();
+            const rate = parseFloat(document.getElementById('rate').value);
+            const term = parseInt(document.getElementById('term').value);
+
+            // Converter valor brasileiro para número
+            const amount = parseFloat(rawAmount.replace(/\./g, '').replace(',', '.'));
+
+            // Validation (Basic)
+            if (!company || !cnpj || isNaN(amount) || amount <= 0 || isNaN(rate) || rate <= 0 || isNaN(term) || term <= 0) {
+                alert("Por favor, preencha todos os campos com valores válidos.");
+                return;
+            }
+
+            // Calculation Logic: M = C * (1 + i)^t
+            const i = rate / 100; // convert to decimal
+            const finalAmount = amount * Math.pow((1 + i), term);
+            const totalInterest = finalAmount - amount;
+            const installment = finalAmount / term; // Simple estimation based on final amount distribution
+
+            // Create Object
+            const newOp = {
+                id: Date.now(),
+                date: new Date(),
+                company,
+                cnpj,
+                amount,
+                rate,
+                term,
+                finalAmount,
+                interest: totalInterest,
+                installment
+            };
+
+            // Update State
+            operations.unshift(newOp);
+
+            // Update UI
+            updateResults(newOp);
+            renderDashboard();
+            renderTable();
+
+            // Success Feedback
+            const btn = document.querySelector('.btn-primary');
+            const originalText = btn.textContent;
+            btn.textContent = 'Salvo com Sucesso!';
+            btn.style.backgroundColor = '#10B981';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.backgroundColor = '';
+            }, 2000);
+        });
+
+        function updateResults(op) {
+            elFinalAmount.textContent = currency.format(op.finalAmount);
+            elTotalInterest.textContent = currency.format(op.interest);
+            elInstallment.textContent = currency.format(op.installment);
+
+            // Flash effect for feedback
+            const panel = document.querySelector('.results-panel');
+            panel.style.backgroundColor = '#10B981'; // Green flash
+            setTimeout(() => {
+                panel.style.backgroundColor = '';
+            }, 500);
+        }
+
+        function renderDashboard() {
+            const totalFinanced = operations.reduce((acc, curr) => acc + curr.amount, 0);
+            const totalInterest = operations.reduce((acc, curr) => acc + curr.interest, 0);
+
+            elTotalFinanced.textContent = currency.format(totalFinanced);
+            elTotalInt.textContent = currency.format(totalInterest);
+            elTotalOps.textContent = operations.length;
+        }
+
+        function renderTable() {
+            if (operations.length === 0) {
+                emptyState.style.display = 'block';
+                tableBody.innerHTML = '';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            tableBody.innerHTML = operations.map(op => `
+                <tr>
+                    <td>${dateFmt.format(op.date)}</td>
+                    <td style="font-weight: 500">${op.company}</td>
+                    <td>${currency.format(op.amount)}</td>
+                    <td>${op.rate.toFixed(2)}%</td>
+                    <td>${op.term} meses</td>
+                    <td style="font-weight: 600; color: var(--primary)">${currency.format(op.finalAmount)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // CNPJ Mask (Simple)
+        const cnpjInput = document.getElementById('cnpj');
+        cnpjInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 14) v = v.substring(0, 14);
+
+            // Apply mask 00.000.000/0000-00
+            if (v.length > 2) v = v.replace(/^(\d{2})(\d)/, '$1.$2');
+            if (v.length > 5) v = v.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
+            if (v.length > 8) v = v.replace(/\.(\d{3})(\d)/, '.$1/$2');
+            if (v.length > 12) v = v.replace(/(\d{4})(\d)/, '$1-$2');
+
+            e.target.value = v;
+        });
+
+    </script>
+</body>
+
+</html>
